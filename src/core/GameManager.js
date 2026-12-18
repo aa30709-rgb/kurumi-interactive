@@ -55,6 +55,10 @@ export class GameManager {
   }
 
   async init() {
+    // 立即綁定按鈕事件（避免手機網路載入 JSON 期間點擊無反應）
+    this.isInitialized = false;
+    this.bindEvents();
+
     const cfg = await this.settingsMgr.load();
     await this.character.init(cfg);
     await this.dialogue.loadDatabase();
@@ -62,11 +66,11 @@ export class GameManager {
     this.applySettingsToRuntime(cfg);
     this.renderOptions();
     this.renderExpressionButtons();
-    this.bindEvents();
     this.renderEmotionPanel(this.emotion.getState());
     this.emotion.subscribe((st) => this.renderEmotionPanel(st));
+    this.isInitialized = true;
 
-    // 先行檢查 Live2D 狀態，但不阻塞標題畫面顯示
+    // 先行檢查 Live2D / NanoLive2D 狀態，但不阻塞標題畫面顯示
     this.refreshLive2DStatus().catch((e) => console.error(e));
   }
 
@@ -281,6 +285,12 @@ export class GameManager {
   bindEvents() {
     // Title Screen 按鈕
     document.getElementById('btn-start-game').addEventListener('click', () => {
+      // 在使用者手勢事件中同步解鎖手機瀏覽器 Web Audio，確保語音與對嘴正常播放
+      try { this.audioAnalyzer.ensureContext(); } catch (_) {}
+      if (!this.isInitialized) {
+        this.showToast('資源載入中，請稍候 1 秒…', 'info');
+        return;
+      }
       this.showScreen('game');
     });
     document.getElementById('btn-title-settings').addEventListener('click', () => {
@@ -490,8 +500,17 @@ export class GameManager {
   }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+const bootKurumiGame = () => {
   const gm = new GameManager();
   window.__kurumiGame = gm;
-  gm.init().catch((e) => console.error('GameManager init error:', e));
-});
+  gm.init().catch((e) => {
+    console.error('GameManager init error:', e);
+    gm.showToast(`初始化錯誤：${e?.message || e}`, 'error');
+  });
+};
+
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', bootKurumiGame);
+} else {
+  bootKurumiGame();
+}

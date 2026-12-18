@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kurumi Interactive — Live2D 時崎狂三互動遊戲</title>
   <link rel="stylesheet" href="./assets/ui/styles.css" />
-  <!-- 本機離線載入：Live2D Cubism Core -> PixiJS v6.5.10 -> pixi-live2d-display (Cubism 4/5) -->
-  <script src="./assets/live2d/sdk/live2dcubismcore.min.js"></script>
-  <script src="./assets/live2d/sdk/pixi.min.js"></script>
-  <script src="./assets/live2d/sdk/cubism4.min.js"></script>
+  <!-- 本機離線載入（defer 不阻塞標題畫面與手機載入）：Live2D Cubism Core -> PixiJS -> pixi-live2d-display -->
+  <script defer src="./assets/live2d/sdk/live2dcubismcore.min.js"></script>
+  <script defer src="./assets/live2d/sdk/pixi.min.js"></script>
+  <script defer src="./assets/live2d/sdk/cubism4.min.js"></script>
 </head>
 <body>
   <!-- Gothic Animated Clock / Gear Backdrop -->
