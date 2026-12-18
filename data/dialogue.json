@@ -1,0 +1,530 @@
+{
+  "character": {
+    "name": "時崎狂三",
+    "jpName": "時崎 狂三",
+    "title": "精靈〈夢魘〉"
+  },
+  "greeting": {
+    "id": "greeting",
+    "jp": "ふふっ、お待ちしておりましたわ。",
+    "tc": "呵呵，我一直在等您呢。",
+    "expression": "Smile",
+    "mood": "Normal",
+    "fallbackWav": "/assets/audio/voices/greeting.wav",
+    "offlineWav": "/assets/audio/voices/greeting.wav"
+  },
+  "options": [
+    {
+      "id": "opt_01",
+      "label": "妳今天心情如何？",
+      "responses": [
+        {
+          "id": "opt_01_r1",
+          "jp": "あら、気にかけてくださるの？あなたのお顔を見られたおかげで、とても穏やかな気分ですわ。",
+          "tc": "哎呀，您這麼關心我嗎？多虧見到了您的臉龐，我現在的心情非常平靜愉悅呢。",
+          "expression": "Smile",
+          "weight": 1.2,
+          "preferredMoods": [
+            "Normal",
+            "Happy"
+          ],
+          "affectionDelta": 3,
+          "nextMood": "Happy",
+          "offlineWav": "/assets/audio/voices/opt_01_r1.wav",
+          "fallbackWav": "/assets/audio/voices/opt_01_r1.wav"
+        },
+        {
+          "id": "opt_01_r2",
+          "jp": "ふふっ、悪くありませんわよ。ただ……少しだけ、退屈を持て余していたところですの。",
+          "tc": "呵呵，並不算差喔。只是……方才稍微覺得有些無聊罷了。",
+          "expression": "Teasing",
+          "weight": 1.1,
+          "preferredMoods": [
+            "Normal",
+            "Teasing"
+          ],
+          "affectionDelta": 2,
+          "nextMood": "Teasing",
+          "offlineWav": "/assets/audio/voices/opt_01_r2.wav",
+          "fallbackWav": "/assets/audio/voices/opt_01_r2.wav"
+        },
+        {
+          "id": "opt_01_r3",
+          "jp": "そうね……時折、刻の流れが重たく感じる日もありますわ。でも、あなたが傍にいてくれるなら大丈夫。",
+          "tc": "這個嘛……偶爾也會有覺得時間流逝格外沉重的日子。不過，只要您在身邊就沒關係了。",
+          "expression": "Serious",
+          "weight": 0.9,
+          "preferredMoods": [
+            "Angry",
+            "Shy"
+          ],
+          "affectionDelta": 4,
+          "nextMood": "Normal",
+          "offlineWav": "/assets/audio/voices/opt_01_r3.wav",
+          "fallbackWav": "/assets/audio/voices/opt_01_r3.wav"
+        }
+      ]
+    },
+    {
+      "id": "opt_02",
+      "label": "可以陪我聊聊天嗎？",
+      "responses": [
+        {
+          "id": "opt_02_r1",
+          "jp": "ええ、喜んで。あなたと過ごす時間でしたら、いくらでもお付き合いいたしますわ。",
+          "tc": "嗯，我很樂意。若是與您共度的時光，無論多久我都願意奉陪喔。",
+          "expression": "Happy",
+          "weight": 1.2,
+          "preferredMoods": [
+            "Happy",
+            "Normal"
+          ],
+          "affectionDelta": 3,
+          "nextMood": "Happy",
+          "offlineWav": "/assets/audio/voices/opt_02_r1.wav",
+          "fallbackWav": "/assets/audio/voices/opt_02_r1.wav"
+        },
+        {
+          "id": "opt_02_r2",
+          "jp": "ふふっ、私を独り占めなさるおつもり？構いませんけれど、退屈させないでくださいね。",
+          "tc": "呵呵，您打算獨佔我的時間嗎？我是不介意啦，但可別讓我覺得無聊喔。",
+          "expression": "Teasing",
+          "weight": 1.1,
+          "preferredMoods": [
+            "Teasing",
+            "Normal"
+          ],
+          "affectionDelta": 2,
+          "nextMood": "Teasing",
+          "offlineWav": "/assets/audio/voices/opt_02_r2.wav",
+          "fallbackWav": "/assets/audio/voices/opt_02_r2.wav"
+        },
+        {
+          "id": "opt_02_r3",
+          "jp": "あらあら、寂しくなってしまったのかしら？さあ、何でもわたくしに聞かせてくださいな。",
+          "tc": "哎呀哎呀，您是不是感到寂寞了呢？來吧，有什麼話都說給我聽聽吧。",
+          "expression": "Smile",
+          "weight": 1.0,
+          "preferredMoods": [
+            "Shy",
+            "Angry"
+          ],
+          "affectionDelta": 3,
+          "nextMood": "Normal",
+          "offlineWav": "/assets/audio/voices/opt_02_r3.wav",
+          "fallbackWav": "/assets/audio/voices/opt_02_r3.wav"
+        }
+      ]
+    },
+    {
+      "id": "opt_03",
+      "label": "妳今天也很漂亮。",
+      "responses": [
+        {
+          "id": "opt_03_r1",
+          "jp": "まあ……そんなふうに真っ直ぐ言われると、さすがに少し照れてしまいますわ。",
+          "tc": "哎呀……被您如此直率地稱讚，就算是我也忍不住有些害羞了呢。",
+          "expression": "Shy",
+          "weight": 1.3,
+          "preferredMoods": [
+            "Shy",
+            "Happy",
+            "Normal"
+          ],
+          "affectionDelta": 5,
+          "nextMood": "Shy",
+          "offlineWav": "/assets/audio/voices/opt_03_r1.wav",
+          "fallbackWav": "/assets/audio/voices/opt_03_r1.wav"
+        },
+        {
+          "id": "opt_03_r2",
+          "jp": "ふふっ、お上手ですこと。でも、あなたから褒められるのは嫌いじゃありませんわ。",
+          "tc": "呵呵，您真會說話呢。不過，被您誇獎的感覺我並不討厭喔。",
+          "expression": "Smile",
+          "weight": 1.1,
+          "preferredMoods": [
+            "Normal",
+            "Teasing"
+          ],
+          "affectionDelta": 4,
+          "nextMood": "Happy",
+          "offlineWav": "/assets/audio/voices/opt_03_r2.wav",
+          "fallbackWav": "/assets/audio/voices/opt_03_r2.wav"
+        },
+        {
+          "id": "opt_03_r3",
+          "jp": "あら、口先だけではありませんわよね？それなら、もっとしっかり私を見つめていてくださいな。",
+          "tc": "哎呀，您應該不只是嘴上說說而已吧？既然如此，就請更專注地看著我吧。",
+          "expression": "Teasing",
+          "weight": 1.0,
+          "preferredMoods": [
+            "Teasing",
+            "Angry"
+          ],
+          "affectionDelta": 3,
+          "nextMood": "Teasing",
+          "offlineWav": "/assets/audio/voices/opt_03_r3.wav",
+          "fallbackWav": "/assets/audio/voices/opt_03_r3.wav"
+        }
+      ]
+    },
+    {
+      "id": "opt_04",
+      "label": "想聽聽妳的故事。",
+      "responses": [
+        {
+          "id": "opt_04_r1",
+          "jp": "わたくしの過去を、知りたいとおっしゃるの？少しだけ、暗いお話になってしまいますけれど……それでもよろしいかしら。",
+          "tc": "您說您想了解我的過去嗎？那會是個稍微有些陰暗的故事呢……即便如此您也願意聽嗎？",
+          "expression": "Serious",
+          "weight": 1.2,
+          "preferredMoods": [
+            "Normal",
+            "Angry"
+          ],
+          "affectionDelta": 3,
+          "nextMood": "Normal",
+          "offlineWav": "/assets/audio/voices/opt_04_r1.wav",
+          "fallbackWav": "/assets/audio/voices/opt_04_r1.wav"
+        },
+        {
+          "id": "opt_04_r2",
+          "jp": "秘密というのは、少しずつ紐解くからこそ美しいものですの。今夜はほんのひと欠片だけ、お話ししましょうか。",
+          "tc": "所謂秘密，正因為一點一點揭開才顯得迷人。今晚就只告訴您其中一小段片段吧。",
+          "expression": "Smile",
+          "weight": 1.1,
+          "preferredMoods": [
+            "Normal",
+            "Happy",
+            "Shy"
+          ],
+          "affectionDelta": 4,
+          "nextMood": "Happy",
+          "offlineWav": "/assets/audio/voices/opt_04_r2.wav",
+          "fallbackWav": "/assets/audio/voices/opt_04_r2.wav"
+        },
+        {
+          "id": "opt_04_r3",
+          "jp": "ふふっ、好奇心が旺盛な方は嫌いではありませんわ。ただし、知りすぎると後戻りはできませんよ？",
+          "tc": "呵呵，我並不討厭好奇心旺盛的人呢。只是，知道得太多的話，可就無法回頭了喔？",
+          "expression": "Teasing",
+          "weight": 1.0,
+          "preferredMoods": [
+            "Teasing"
+          ],
+          "affectionDelta": 2,
+          "nextMood": "Teasing",
+          "offlineWav": "/assets/audio/voices/opt_04_r3.wav",
+          "fallbackWav": "/assets/audio/voices/opt_04_r3.wav"
+        }
+      ]
+    },
+    {
+      "id": "opt_05",
+      "label": "可以對我笑一下嗎？",
+      "responses": [
+        {
+          "id": "opt_05_r1",
+          "jp": "ふふっ……こんなふうに、でしょうか？あなたのためなら、何度でも微笑んで差し上げますわ。",
+          "tc": "呵呵……像這樣可以嗎？如果是為了您，無論多少次我都願意為您展露笑容。",
+          "expression": "Happy",
+          "weight": 1.3,
+          "preferredMoods": [
+            "Happy",
+            "Normal"
+          ],
+          "affectionDelta": 4,
+          "nextMood": "Happy",
+          "offlineWav": "/assets/audio/voices/opt_05_r1.wav",
+          "fallbackWav": "/assets/audio/voices/opt_05_r1.wav"
+        },
+        {
+          "id": "opt_05_r2",
+          "jp": "あら、急にそんなお願いをなさるなんて反則ですわ……ほら、これでご満足かしら？",
+          "tc": "哎呀，突然提出這種請求真是太犯規了……看吧，這樣您滿意了嗎？",
+          "expression": "Shy",
+          "weight": 1.1,
+          "preferredMoods": [
+            "Shy",
+            "Normal"
+          ],
+          "affectionDelta": 4,
+          "nextMood": "Shy",
+          "offlineWav": "/assets/audio/voices/opt_05_r2.wav",
+          "fallbackWav": "/assets/audio/voices/opt_05_r2.wav"
+        },
+        {
+          "id": "opt_05_r3",
+          "jp": "うふふ、私の笑顔が見たいなんて……よほど私に夢中になってしまったのですね。",
+          "tc": "唔呵呵，竟然說想看我的笑容……看來您已經對我深深著迷了呢。",
+          "expression": "Teasing",
+          "weight": 1.0,
+          "preferredMoods": [
+            "Teasing",
+            "Angry"
+          ],
+          "affectionDelta": 3,
+          "nextMood": "Teasing",
+          "offlineWav": "/assets/audio/voices/opt_05_r3.wav",
+          "fallbackWav": "/assets/audio/voices/opt_05_r3.wav"
+        }
+      ]
+    },
+    {
+      "id": "opt_06",
+      "label": "妳是不是在捉弄我？",
+      "responses": [
+        {
+          "id": "opt_06_r1",
+          "jp": "あらあら、バレてしまいましたか？あなたの困ったお顔が、あまりにも可愛らしいものですから。",
+          "tc": "哎呀哎呀，被您發現了嗎？誰叫您手足無措的表情實在太可愛了呢。",
+          "expression": "Teasing",
+          "weight": 1.3,
+          "preferredMoods": [
+            "Teasing",
+            "Happy"
+          ],
+          "affectionDelta": 3,
+          "nextMood": "Teasing",
+          "offlineWav": "/assets/audio/voices/opt_06_r1.wav",
+          "fallbackWav": "/assets/audio/voices/opt_06_r1.wav"
+        },
+        {
+          "id": "opt_06_r2",
+          "jp": "まあ、心外ですわ。わたくしはいつだって真剣に、あなたと向き合っておりますのに。",
+          "tc": "哎呀，這話可真讓我傷心。我一直都是非常認真地面對您的呀。",
+          "expression": "Angry",
+          "weight": 1.0,
+          "preferredMoods": [
+            "Angry",
+            "Normal"
+          ],
+          "affectionDelta": -1,
+          "nextMood": "Angry",
+          "offlineWav": "/assets/audio/voices/opt_06_r2.wav",
+          "fallbackWav": "/assets/audio/voices/opt_06_r2.wav"
+        },
+        {
+          "id": "opt_06_r3",
+          "jp": "ふふっ、半分は冗談で、もう半分は本気……と言ったら、どちらを信じてくださるかしら？",
+          "tc": "呵呵，如果我說一半是玩笑、另一半是真心……您會相信哪一邊呢？",
+          "expression": "Smile",
+          "weight": 1.1,
+          "preferredMoods": [
+            "Normal",
+            "Shy"
+          ],
+          "affectionDelta": 3,
+          "nextMood": "Normal",
+          "offlineWav": "/assets/audio/voices/opt_06_r3.wav",
+          "fallbackWav": "/assets/audio/voices/opt_06_r3.wav"
+        }
+      ]
+    },
+    {
+      "id": "opt_07",
+      "label": "妳喜歡什麼樣的人？",
+      "responses": [
+        {
+          "id": "opt_07_r1",
+          "jp": "そうですわね……私の影も闇も怖れずに、そのまま受け止めてくれる優しい人が素敵だと思いますの。",
+          "tc": "這個嘛……不畏懼我的陰影與黑暗，願意全盤接納我的溫柔之人，我覺得非常迷人呢。",
+          "expression": "Smile",
+          "weight": 1.2,
+          "preferredMoods": [
+            "Normal",
+            "Happy"
+          ],
+          "affectionDelta": 4,
+          "nextMood": "Happy",
+          "offlineWav": "/assets/audio/voices/opt_07_r1.wav",
+          "fallbackWav": "/assets/audio/voices/opt_07_r1.wav"
+        },
+        {
+          "id": "opt_07_r2",
+          "jp": "ふふっ、そんなことをお尋ねになるなんて……ご自分が当てはまるか、気になっているのかしら？",
+          "tc": "呵呵，您特地問這種問題……該不會是在意自己符不符合條件吧？",
+          "expression": "Teasing",
+          "weight": 1.2,
+          "preferredMoods": [
+            "Teasing",
+            "Normal"
+          ],
+          "affectionDelta": 3,
+          "nextMood": "Teasing",
+          "offlineWav": "/assets/audio/voices/opt_07_r2.wav",
+          "fallbackWav": "/assets/audio/voices/opt_07_r2.wav"
+        },
+        {
+          "id": "opt_07_r3",
+          "jp": "……今、目の前にいる方のように、まっすぐ私を見てくれる人……なんて、少し言い過ぎましたわね。",
+          "tc": "……就像現在站在我面前的您一樣，會如此直率看著我的人……哎呀，我好像說得太坦白了呢。",
+          "expression": "Shy",
+          "weight": 1.1,
+          "preferredMoods": [
+            "Shy",
+            "Happy"
+          ],
+          "affectionDelta": 5,
+          "nextMood": "Shy",
+          "offlineWav": "/assets/audio/voices/opt_07_r3.wav",
+          "fallbackWav": "/assets/audio/voices/opt_07_r3.wav"
+        }
+      ]
+    },
+    {
+      "id": "opt_08",
+      "label": "今天也想見到妳。",
+      "responses": [
+        {
+          "id": "opt_08_r1",
+          "jp": "まあ……嬉しいことをおっしゃいますのね。実はわたくしも、あなたに会いたいと思っていましたわ。",
+          "tc": "哎呀……您說的話真讓人開心呢。其實我也一樣，一直都很想見到您喔。",
+          "expression": "Happy",
+          "weight": 1.3,
+          "preferredMoods": [
+            "Happy",
+            "Shy"
+          ],
+          "affectionDelta": 5,
+          "nextMood": "Happy",
+          "offlineWav": "/assets/audio/voices/opt_08_r1.wav",
+          "fallbackWav": "/assets/audio/voices/opt_08_r1.wav"
+        },
+        {
+          "id": "opt_08_r2",
+          "jp": "えっ……そんなふうに言われると、心臓が少しだけ早鐘を打ってしまいますわ。",
+          "tc": "咦……被您這麼一說，我的心跳都忍不住加快了一些呢。",
+          "expression": "Surprised",
+          "weight": 1.1,
+          "preferredMoods": [
+            "Normal",
+            "Shy"
+          ],
+          "affectionDelta": 4,
+          "nextMood": "Shy",
+          "offlineWav": "/assets/audio/voices/opt_08_r2.wav",
+          "fallbackWav": "/assets/audio/voices/opt_08_r2.wav"
+        },
+        {
+          "id": "opt_08_r3",
+          "jp": "ふふっ、いつでも呼んでくださいな。時を超えてでも、あなたの元へ駆けつけて差し上げますわ。",
+          "tc": "呵呵，無論何時都可以呼喚我喔。哪怕跨越時間，我也會奔赴到您的身邊。",
+          "expression": "Smile",
+          "weight": 1.0,
+          "preferredMoods": [
+            "Teasing",
+            "Angry",
+            "Normal"
+          ],
+          "affectionDelta": 4,
+          "nextMood": "Normal",
+          "offlineWav": "/assets/audio/voices/opt_08_r3.wav",
+          "fallbackWav": "/assets/audio/voices/opt_08_r3.wav"
+        }
+      ]
+    },
+    {
+      "id": "opt_09",
+      "label": "可以靠近一點嗎？",
+      "responses": [
+        {
+          "id": "opt_09_r1",
+          "jp": "……っ、そんなに近くへ来られたら、鼓動まで聞こえてしまいますわ。でも、離れないでくださいね。",
+          "tc": "……唔，靠得這麼近的話，連我的心跳聲都要被您聽見了。不過，請不要離開喔。",
+          "expression": "Shy",
+          "weight": 1.3,
+          "preferredMoods": [
+            "Shy",
+            "Happy"
+          ],
+          "affectionDelta": 5,
+          "nextMood": "Shy",
+          "offlineWav": "/assets/audio/voices/opt_09_r1.wav",
+          "fallbackWav": "/assets/audio/voices/opt_09_r1.wav"
+        },
+        {
+          "id": "opt_09_r2",
+          "jp": "ふふっ、大胆な方ですこと。どうぞ、もっと近くへ……ただし、そのまま食べられてしまっても知りませんわよ？",
+          "tc": "呵呵，您還真是大膽呢。請吧，再靠近一點……只是，要是就這樣被我吃掉，我可不管喔？",
+          "expression": "Teasing",
+          "weight": 1.2,
+          "preferredMoods": [
+            "Teasing",
+            "Normal"
+          ],
+          "affectionDelta": 4,
+          "nextMood": "Teasing",
+          "offlineWav": "/assets/audio/voices/opt_09_r2.wav",
+          "fallbackWav": "/assets/audio/voices/opt_09_r2.wav"
+        },
+        {
+          "id": "opt_09_r3",
+          "jp": "あら、距離を詰めるのが少し早すぎではありませんこと？もう少しだけ、お行儀よくしていただけますか。",
+          "tc": "哎呀，拉近距離的速度是不是稍微太快了點呢？可以請您再稍微守規矩一些嗎？",
+          "expression": "Angry",
+          "weight": 0.9,
+          "preferredMoods": [
+            "Angry"
+          ],
+          "affectionDelta": -2,
+          "nextMood": "Angry",
+          "offlineWav": "/assets/audio/voices/opt_09_r3.wav",
+          "fallbackWav": "/assets/audio/voices/opt_09_r3.wav"
+        }
+      ]
+    },
+    {
+      "id": "opt_10",
+      "label": "再跟我說說話吧。",
+      "responses": [
+        {
+          "id": "opt_10_r1",
+          "jp": "ええ、もちろんですわ。この静かな夜が終わるまで、わたくしの声に耳を傾けていてくださいな。",
+          "tc": "嗯，當然可以。在這寧靜的夜晚結束之前，請好好傾聽我的聲音吧。",
+          "expression": "Smile",
+          "weight": 1.2,
+          "preferredMoods": [
+            "Normal",
+            "Happy"
+          ],
+          "affectionDelta": 3,
+          "nextMood": "Happy",
+          "offlineWav": "/assets/audio/voices/opt_10_r1.wav",
+          "fallbackWav": "/assets/audio/voices/opt_10_r1.wav"
+        },
+        {
+          "id": "opt_10_r2",
+          "jp": "ふふっ、私の声がそんなに気に入ってくださったの？それなら、甘い囁きでもお聞かせしましょうか。",
+          "tc": "呵呵，您這麼喜歡聽我的聲音嗎？既然如此，要不要讓我為您獻上甜美的低語呢？",
+          "expression": "Teasing",
+          "weight": 1.1,
+          "preferredMoods": [
+            "Teasing",
+            "Shy"
+          ],
+          "affectionDelta": 4,
+          "nextMood": "Teasing",
+          "offlineWav": "/assets/audio/voices/opt_10_r2.wav",
+          "fallbackWav": "/assets/audio/voices/opt_10_r2.wav"
+        },
+        {
+          "id": "opt_10_r3",
+          "jp": "あら、まだ話し足りませんか？欲張りな方ですね……でも、そういうところも嫌いではありませんわ。",
+          "tc": "哎呀，您還聊不夠嗎？真是個貪心的人呢……不過，您這一點我並不討厭喔。",
+          "expression": "Happy",
+          "weight": 1.1,
+          "preferredMoods": [
+            "Happy",
+            "Angry",
+            "Normal"
+          ],
+          "affectionDelta": 3,
+          "nextMood": "Normal",
+          "offlineWav": "/assets/audio/voices/opt_10_r3.wav",
+          "fallbackWav": "/assets/audio/voices/opt_10_r3.wav"
+        }
+      ]
+    }
+  ]
+}

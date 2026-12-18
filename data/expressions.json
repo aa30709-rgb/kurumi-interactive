@@ -1,0 +1,44 @@
+{
+  "expressions": {
+    "Normal": {
+      "label": "普通",
+      "preferredNames": ["normal", "default", "neutral", "f00", "exp_01"],
+      "fallbackParams": { "ParamMouthForm": 0.0, "ParamEyeLSmile": 0.0, "ParamEyeRSmile": 0.0, "ParamCheek": 0.0 }
+    },
+    "Smile": {
+      "label": "微笑",
+      "preferredNames": ["smile", "f01", "exp_02"],
+      "fallbackParams": { "ParamMouthForm": 0.6, "ParamEyeLSmile": 0.4, "ParamEyeRSmile": 0.4, "ParamCheek": 0.1 }
+    },
+    "Happy": {
+      "label": "開心",
+      "preferredNames": ["happy", "joy", "laugh", "f02", "exp_03"],
+      "fallbackParams": { "ParamMouthForm": 1.0, "ParamEyeLSmile": 0.9, "ParamEyeRSmile": 0.9, "ParamCheek": 0.3 }
+    },
+    "Shy": {
+      "label": "害羞",
+      "preferredNames": ["shy", "blush", "embarrassed", "f03", "exp_04"],
+      "fallbackParams": { "ParamMouthForm": 0.2, "ParamCheek": 1.0, "ParamBrowLY": -0.3, "ParamBrowRY": -0.3 }
+    },
+    "Teasing": {
+      "label": "腹黑／捉弄",
+      "preferredNames": ["teasing", "smug", "yandere", "evil", "f04", "exp_05"],
+      "fallbackParams": { "ParamMouthForm": 0.8, "ParamEyeLSmile": 0.5, "ParamEyeRSmile": 0.2, "ParamBrowLAngle": -0.3, "ParamBrowRAngle": 0.3 }
+    },
+    "Angry": {
+      "label": "不悅",
+      "preferredNames": ["angry", "annoyed", "mad", "f05", "exp_06"],
+      "fallbackParams": { "ParamMouthForm": -0.7, "ParamBrowLAngle": -0.8, "ParamBrowRAngle": -0.8 }
+    },
+    "Surprised": {
+      "label": "驚訝",
+      "preferredNames": ["surprised", "shock", "f06", "exp_07"],
+      "fallbackParams": { "ParamEyeLOpen": 1.2, "ParamEyeROpen": 1.2, "ParamBrowLY": 0.8, "ParamBrowRY": 0.8 }
+    },
+    "Serious": {
+      "label": "認真",
+      "preferredNames": ["serious", "cold", "f07", "exp_08"],
+      "fallbackParams": { "ParamMouthForm": -0.2, "ParamBrowLY": -0.4, "ParamBrowRY": -0.4 }
+    }
+  }
+}

@@ -1,0 +1,485 @@
+{
+  "name": "Tokisaki Kurumi (NanoLive2D 40-Layer Rig)",
+  "canvasWidth": 1728,
+  "canvasHeight": 2304,
+  "anchors": {
+    "neckPivot": [
+      864,
+      776
+    ],
+    "headCenter": [
+      864,
+      550
+    ],
+    "eyeRCenter": [
+      760,
+      540
+    ],
+    "eyeLCenter": [
+      968,
+      540
+    ],
+    "mouthCenter": [
+      864,
+      672
+    ],
+    "hairTopPivot": [
+      864,
+      310
+    ],
+    "twinTailRPivot": [
+      580,
+      330
+    ],
+    "twinTailLPivot": [
+      1148,
+      330
+    ],
+    "bodyPivot": [
+      864,
+      1280
+    ]
+  },
+  "layers": [
+    {
+      "id": "Hair_Tips",
+      "group": "Hair_Back",
+      "file": "assets/live2d/kurumi_layers/00_Hair_Tips.png",
+      "x": 148,
+      "y": 1192,
+      "w": 1438,
+      "h": 397,
+      "zIndex": 0,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Back_Hair",
+      "group": "Hair_Back",
+      "file": "assets/live2d/kurumi_layers/01_Back_Hair.png",
+      "x": 148,
+      "y": 180,
+      "w": 1435,
+      "h": 1066,
+      "zIndex": 1,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Body",
+      "group": "Body",
+      "file": "assets/live2d/kurumi_layers/02_Body.png",
+      "x": 567,
+      "y": 835,
+      "w": 595,
+      "h": 663,
+      "zIndex": 2,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Shoulder",
+      "group": "Body",
+      "file": "assets/live2d/kurumi_layers/03_Shoulder.png",
+      "x": 553,
+      "y": 825,
+      "w": 623,
+      "h": 291,
+      "zIndex": 3,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Neck",
+      "group": "Body",
+      "file": "assets/live2d/kurumi_layers/04_Neck.png",
+      "x": 820,
+      "y": 708,
+      "w": 89,
+      "h": 133,
+      "zIndex": 4,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Arms_R",
+      "group": "Body",
+      "file": "assets/live2d/kurumi_layers/05_Arms_R.png",
+      "x": 117,
+      "y": 877,
+      "w": 585,
+      "h": 1289,
+      "zIndex": 5,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Arms_L",
+      "group": "Body",
+      "file": "assets/live2d/kurumi_layers/06_Arms_L.png",
+      "x": 1027,
+      "y": 877,
+      "w": 583,
+      "h": 1289,
+      "zIndex": 6,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Dress_Base",
+      "group": "Costume",
+      "file": "assets/live2d/kurumi_layers/07_Dress_Base.png",
+      "x": 128,
+      "y": 825,
+      "w": 1471,
+      "h": 1479,
+      "zIndex": 7,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Lace",
+      "group": "Costume",
+      "file": "assets/live2d/kurumi_layers/08_Lace.png",
+      "x": 130,
+      "y": 980,
+      "w": 1468,
+      "h": 1324,
+      "zIndex": 8,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Ribbons",
+      "group": "Costume",
+      "file": "assets/live2d/kurumi_layers/09_Ribbons.png",
+      "x": 595,
+      "y": 1116,
+      "w": 539,
+      "h": 810,
+      "zIndex": 9,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Costume_Decorations",
+      "group": "Costume",
+      "file": "assets/live2d/kurumi_layers/10_Costume_Decorations.png",
+      "x": 1046,
+      "y": 1666,
+      "w": 279,
+      "h": 163,
+      "zIndex": 10,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Collar",
+      "group": "Costume",
+      "file": "assets/live2d/kurumi_layers/11_Collar.png",
+      "x": 740,
+      "y": 720,
+      "w": 249,
+      "h": 141,
+      "zIndex": 11,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Face_Base",
+      "group": "Face",
+      "file": "assets/live2d/kurumi_layers/12_Face_Base.png",
+      "x": 669,
+      "y": 349,
+      "w": 391,
+      "h": 405,
+      "zIndex": 12,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Chin",
+      "group": "Face",
+      "file": "assets/live2d/kurumi_layers/13_Chin.png",
+      "x": 807,
+      "y": 682,
+      "w": 115,
+      "h": 52,
+      "zIndex": 13,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Face_Shadow",
+      "group": "Face",
+      "file": "assets/live2d/kurumi_layers/14_Face_Shadow.png",
+      "x": 695,
+      "y": 339,
+      "w": 339,
+      "h": 142,
+      "zIndex": 14,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Cheek",
+      "group": "Face",
+      "file": "assets/live2d/kurumi_layers/15_Cheek.png",
+      "x": 701,
+      "y": 566,
+      "w": 327,
+      "h": 91,
+      "zIndex": 15,
+      "visibleByDefault": false
+    },
+    {
+      "id": "Mouth_Inside",
+      "group": "Mouth",
+      "file": "assets/live2d/kurumi_layers/16_Mouth_Inside.png",
+      "x": 834,
+      "y": 658,
+      "w": 61,
+      "h": 39,
+      "zIndex": 16,
+      "visibleByDefault": false
+    },
+    {
+      "id": "Teeth",
+      "group": "Mouth",
+      "file": "assets/live2d/kurumi_layers/17_Teeth.png",
+      "x": 838,
+      "y": 658,
+      "w": 53,
+      "h": 13,
+      "zIndex": 17,
+      "visibleByDefault": false
+    },
+    {
+      "id": "Mouth_Lower",
+      "group": "Mouth",
+      "file": "assets/live2d/kurumi_layers/18_Mouth_Lower.png",
+      "x": 824,
+      "y": 687,
+      "w": 81,
+      "h": 26,
+      "zIndex": 18,
+      "visibleByDefault": false
+    },
+    {
+      "id": "Mouth_Upper",
+      "group": "Mouth",
+      "file": "assets/live2d/kurumi_layers/19_Mouth_Upper.png",
+      "x": 824,
+      "y": 640,
+      "w": 81,
+      "h": 39,
+      "zIndex": 19,
+      "visibleByDefault": false
+    },
+    {
+      "id": "Mouth_Closed",
+      "group": "Mouth",
+      "file": "assets/live2d/kurumi_layers/20_Mouth_Closed.png",
+      "x": 827,
+      "y": 666,
+      "w": 75,
+      "h": 10,
+      "zIndex": 20,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Eye_White_R",
+      "group": "Eyes",
+      "file": "assets/live2d/kurumi_layers/21_Eye_White_R.png",
+      "x": 714,
+      "y": 512,
+      "w": 91,
+      "h": 57,
+      "zIndex": 21,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Eye_White_L",
+      "group": "Eyes",
+      "file": "assets/live2d/kurumi_layers/22_Eye_White_L.png",
+      "x": 924,
+      "y": 512,
+      "w": 91,
+      "h": 57,
+      "zIndex": 22,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Iris_R",
+      "group": "Eyes",
+      "file": "assets/live2d/kurumi_layers/23_Iris_R.png",
+      "x": 719,
+      "y": 505,
+      "w": 81,
+      "h": 71,
+      "zIndex": 23,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Pupil_R",
+      "group": "Eyes",
+      "file": "assets/live2d/kurumi_layers/24_Pupil_R.png",
+      "x": 742,
+      "y": 528,
+      "w": 33,
+      "h": 25,
+      "zIndex": 24,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Iris_L",
+      "group": "Eyes",
+      "file": "assets/live2d/kurumi_layers/25_Iris_L.png",
+      "x": 927,
+      "y": 505,
+      "w": 83,
+      "h": 71,
+      "zIndex": 25,
+      "visibleByDefault": false
+    },
+    {
+      "id": "Pupil_L",
+      "group": "Eyes",
+      "file": "assets/live2d/kurumi_layers/26_Pupil_L.png",
+      "x": 956,
+      "y": 530,
+      "w": 26,
+      "h": 21,
+      "zIndex": 26,
+      "visibleByDefault": false
+    },
+    {
+      "id": "Eyelid_R",
+      "group": "Eyes",
+      "file": "assets/live2d/kurumi_layers/27_Eyelid_R.png",
+      "x": 709,
+      "y": 492,
+      "w": 99,
+      "h": 15,
+      "zIndex": 27,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Eyelid_L",
+      "group": "Eyes",
+      "file": "assets/live2d/kurumi_layers/28_Eyelid_L.png",
+      "x": 921,
+      "y": 492,
+      "w": 99,
+      "h": 15,
+      "zIndex": 28,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Eyelashes_R",
+      "group": "Eyes",
+      "file": "assets/live2d/kurumi_layers/29_Eyelashes_R.png",
+      "x": 691,
+      "y": 493,
+      "w": 133,
+      "h": 63,
+      "zIndex": 29,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Eyelashes_L",
+      "group": "Eyes",
+      "file": "assets/live2d/kurumi_layers/30_Eyelashes_L.png",
+      "x": 905,
+      "y": 493,
+      "w": 133,
+      "h": 63,
+      "zIndex": 30,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Eyebrow_R",
+      "group": "Eyes",
+      "file": "assets/live2d/kurumi_layers/31_Eyebrow_R.png",
+      "x": 700,
+      "y": 440,
+      "w": 133,
+      "h": 53,
+      "zIndex": 31,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Eyebrow_L",
+      "group": "Eyes",
+      "file": "assets/live2d/kurumi_layers/32_Eyebrow_L.png",
+      "x": 896,
+      "y": 440,
+      "w": 133,
+      "h": 53,
+      "zIndex": 32,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Clock_Eye_Base",
+      "group": "Clock_Eye",
+      "file": "assets/live2d/kurumi_layers/33_Clock_Eye_Base.png",
+      "x": 927,
+      "y": 505,
+      "w": 83,
+      "h": 71,
+      "zIndex": 33,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Clock_Markings",
+      "group": "Clock_Eye",
+      "file": "assets/live2d/kurumi_layers/34_Clock_Markings.png",
+      "x": 930,
+      "y": 507,
+      "w": 67,
+      "h": 66,
+      "zIndex": 34,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Clock_Pupil",
+      "group": "Clock_Eye",
+      "file": "assets/live2d/kurumi_layers/35_Clock_Pupil.png",
+      "x": 956,
+      "y": 530,
+      "w": 26,
+      "h": 21,
+      "zIndex": 35,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Side_Hair_R",
+      "group": "Hair",
+      "file": "assets/live2d/kurumi_layers/36_Side_Hair_R.png",
+      "x": 606,
+      "y": 259,
+      "w": 164,
+      "h": 667,
+      "zIndex": 36,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Side_Hair_L",
+      "group": "Hair",
+      "file": "assets/live2d/kurumi_layers/37_Side_Hair_L.png",
+      "x": 961,
+      "y": 259,
+      "w": 159,
+      "h": 667,
+      "zIndex": 37,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Front_Hair",
+      "group": "Hair",
+      "file": "assets/live2d/kurumi_layers/38_Front_Hair.png",
+      "x": 652,
+      "y": 252,
+      "w": 425,
+      "h": 271,
+      "zIndex": 38,
+      "visibleByDefault": true
+    },
+    {
+      "id": "Hair_Accessories",
+      "group": "Hair",
+      "file": "assets/live2d/kurumi_layers/39_Hair_Accessories.png",
+      "x": 485,
+      "y": 83,
+      "w": 759,
+      "h": 643,
+      "zIndex": 39,
+      "visibleByDefault": true
+    }
+  ]
+}

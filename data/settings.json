@@ -1,0 +1,41 @@
+{
+  "gptSovits": {
+    "offlineMode": true,
+    "apiUrl": "https://3b1f2b242a5fdd111e.gradio.live",
+    "username": "user",
+    "password": "123456987",
+    "endpoint": "/gradio_api/call/generate",
+    "langKey": "日文 (ja)",
+    "refKey": "參考音 1（預設・平穩敘述）",
+    "gptKey": "e15（推薦・長句最穩・跨語種佳）",
+    "topK": 15,
+    "topP": 0.9,
+    "temperature": 0.85,
+    "repetitionPenalty": 1.35,
+    "speed": 1,
+    "retries": 6,
+    "seed": -1,
+    "pause": 0.25,
+    "enableCache": true,
+    "allowOfflineFallback": true
+  },
+  "live2d": {
+    "renderMode": "nano-live2d",
+    "coreSdkPath": "assets/live2d/sdk/live2dcubismcore.min.js",
+    "modelDir": "assets/live2d/kurumi",
+    "modelJson": "",
+    "quality": "high",
+    "lipSyncSensitivity": 1.8,
+    "lipSyncSmoothing": 0.25,
+    "enableMouthForm": true
+  },
+  "audio": {
+    "volume": 0.6,
+    "autoPlay": true
+  },
+  "subtitles": {
+    "showJapanese": true,
+    "showChinese": true,
+    "fontSize": 22
+  }
+}

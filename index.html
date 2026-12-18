@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurumi Interactive — Live2D 時崎狂三互動遊戲</title>
+  <link rel="stylesheet" href="./assets/ui/styles.css" />
+  <!-- 本機離線載入：Live2D Cubism Core -> PixiJS v6.5.10 -> pixi-live2d-display (Cubism 4/5) -->
+  <script src="./assets/live2d/sdk/live2dcubismcore.min.js"></script>
+  <script src="./assets/live2d/sdk/pixi.min.js"></script>
+  <script src="./assets/live2d/sdk/cubism4.min.js"></script>
+</head>
+<body>
+  <!-- Gothic Animated Clock / Gear Backdrop -->
+  <div class="gothic-backdrop" aria-hidden="true">
+    <svg class="clock-svg-layer" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer Gothic Clock Ring -->
+      <g class="spin-slow">
+        <circle cx="500" cy="500" r="450" stroke="#e5c07b" stroke-width="2" stroke-dasharray="10 8" />
+        <circle cx="500" cy="500" r="415" stroke="#c82348" stroke-width="3" />
+        <circle cx="500" cy="500" r="360" stroke="#e5c07b" stroke-width="1.5" stroke-opacity="0.7" />
+        <!-- 12 Clock Ticks -->
+        <g stroke="#e5c07b" stroke-width="3">
+          <line x1="500" y1="52" x2="500" y2="94" />
+          <line x1="500" y1="906" x2="500" y2="948" />
+          <line x1="52" y1="500" x2="94" y2="500" />
+          <line x1="906" y1="500" x2="948" y2="500" />
+          <line x1="724" y1="112" x2="703" y2="148" />
+          <line x1="297" y1="852" x2="276" y2="888" />
+          <line x1="888" y1="276" x2="852" y2="297" />
+          <line x1="148" y1="703" x2="112" y2="724" />
+          <line x1="888" y1="724" x2="852" y2="703" />
+          <line x1="148" y1="297" x2="112" y2="276" />
+          <line x1="724" y1="888" x2="703" y2="852" />
+          <line x1="297" y1="148" x2="276" y2="112" />
+        </g>
+        <!-- Roman Numerals -->
+        <g fill="#e5c07b" font-family="Georgia, serif" font-size="34" text-anchor="middle">
+          <text x="500" y="132">XII</text>
+          <text x="692" y="182">I</text>
+          <text x="822" y="318">II</text>
+          <text x="875" y="512">III</text>
+          <text x="822" y="704">IV</text>
+          <text x="692" y="838">V</text>
+          <text x="500" y="892">VI</text>
+          <text x="308" y="838">VII</text>
+          <text x="178" y="704">VIII</text>
+          <text x="125" y="512">IX</text>
+          <text x="178" y="318">X</text>
+          <text x="308" y="182">XI</text>
+        </g>
+      </g>
+
+      <!-- Inner Reverse Filigree Ring -->
+      <g class="spin-reverse">
+        <circle cx="500" cy="500" r="275" stroke="#c82348" stroke-width="2" stroke-dasharray="16 10" />
+        <circle cx="500" cy="500" r="230" stroke="#e5c07b" stroke-width="1.5" />
+        <polygon points="500,245 552,448 755,500 552,552 500,755 448,552 245,500 448,448" stroke="#e5c07b" stroke-width="1.5" stroke-opacity="0.65" />
+      </g>
+
+      <!-- Secondary Decorative Gears -->
+      <g class="spin-gear-1" stroke="#e5c07b" stroke-width="2" opacity="0.65">
+        <circle cx="210" cy="260" r="68" stroke-dasharray="14 10" />
+        <circle cx="210" cy="260" r="46" />
+        <circle cx="210" cy="260" r="14" />
+      </g>
+      <g class="spin-gear-2" stroke="#c82348" stroke-width="2.5" opacity="0.7">
+        <circle cx="800" cy="720" r="82" stroke-dasharray="16 12" />
+        <circle cx="800" cy="720" r="56" />
+        <circle cx="800" cy="720" r="16" />
+      </g>
+    </svg>
+
+    <div class="embers">
+      <span class="ember" style="left:12%; --dur:13s; --delay:0s; --drift:24px;"></span>
+      <span class="ember" style="left:26%; --dur:16s; --delay:3s; --drift:-18px;"></span>
+      <span class="ember" style="left:41%; --dur:11s; --delay:1.5s; --drift:32px;"></span>
+      <span class="ember" style="left:58%; --dur:15s; --delay:4.2s; --drift:-22px;"></span>
+      <span class="ember" style="left:73%; --dur:12s; --delay:2s; --drift:16px;"></span>
+      <span class="ember" style="left:86%; --dur:14s; --delay:5s; --drift:-28px;"></span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SCREEN 1: TITLE / MAIN MENU
+       (Explicitly displays official full-body illustration per Section 2B)
+       ====================================================================== -->
+  <main id="screen-title" class="screen active">
+    <section class="title-left">
+      <div class="title-emblem">
+        <span>ZAPHKIEL</span>
+        <span>•</span>
+        <span>LIVE2D INTERACTIVE</span>
+      </div>
+      <h1 class="title-logo">Kurumi Interactive</h1>
+      <div class="title-sub">時崎狂三 — 刻刻帝的秘密茶會</div>
+      <p class="title-tagline">
+        「ふふっ、お待ちしておりましたわ。」<br />
+        結合 Live2D 動態表情、GPT-SoVITS 日文語音合成與即時嘴型同步，<br />
+        在深紅哥德的時鐘迴廊中，與時崎狂三展開專屬於您的互動時光。
+      </p>
+      <div class="title-actions">
+        <button id="btn-start-game" type="button" class="btn-primary-gothic">開始互動</button>
+        <button id="btn-title-settings" type="button" class="btn-gothic">系統設定</button>
+      </div>
+    </section>
+
+    <section class="title-art-wrap" aria-label="時崎狂三全身角色立繪">
+      <div class="title-art-glow"></div>
+      <img
+        class="title-fullbody-art"
+        src="./assets/art/kurumi_fullbody_master.png"
+        alt="時崎狂三全身立繪"
+      />
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       SCREEN 2: MAIN INTERACTIVE GAME SCREEN
+       (Live2D Stage strictly uses Cubism Web SDK — NEVER static PNG faking)
+       ====================================================================== -->
+  <section id="screen-game" class="screen" aria-label="主互動畫面">
+    <!-- Top-Right Quick Bar (Video Call Controls + Red End Call Button) -->
+    <header class="top-quick-bar">
+      <div class="quick-vol-group" title="語音音量">
+        <span>🔊</span>
+        <input id="quick-volume" type="range" min="0" max="100" value="90" />
+      </div>
+      <button id="btn-quick-subtitle" type="button" class="quick-btn active-toggle" title="顯示／隱藏字幕">字幕</button>
+      <button id="btn-quick-replay" type="button" class="quick-btn" title="重播當前語音">重播</button>
+      <button id="btn-quick-stop" type="button" class="quick-btn" disabled title="停止語音並立即閉嘴">停止</button>
+      <button id="btn-quick-info" type="button" class="quick-btn" title="檢視好感度、情緒與表情測試">角色資訊</button>
+      <button id="btn-quick-settings" type="button" class="quick-btn" title="系統設定">設定</button>
+      <button id="btn-quick-title" type="button" class="quick-btn btn-end-call" title="結束視訊通話並返回主選單">📞 結束通話</button>
+    </header>
+
+    <!-- Center Character Stage (Video Call Mode or Live2D Mode) -->
+    <div class="live2d-stage">
+      <!-- Video Call Stage Layer (Flow / Veo Dual-Video Seamless Crossfade) -->
+      <div id="video-stage-layer" class="video-stage-layer">
+        <img id="char-video-keyframe" class="char-video-media" alt="時崎狂三視訊畫面" />
+        <video id="char-video-a" class="char-video-media" muted loop playsinline></video>
+        <video id="char-video-b" class="char-video-media" muted loop playsinline></video>
+        <div class="videocall-hud">
+          <span class="videocall-dot"></span>
+          <span class="videocall-label">視訊通話中 · 時崎狂三</span>
+          <span id="videocall-timer" class="videocall-timer">00:00</span>
+        </div>
+      </div>
+
+      <canvas id="nano-live2d-canvas"></canvas>
+      <canvas id="live2d-canvas"></canvas>
+
+      <!-- Honest Gothic Diagnostic Overlay when Live2D SDK / .model3.json is not yet imported -->
+      <div id="l2d-missing-overlay" class="l2d-overlay">
+        <div class="l2d-overlay-card">
+          <div class="l2d-overlay-badge">LIVE2D CHARACTER ENGINE</div>
+          <h2>Live2D 角色模型／SDK 尚未匯入</h2>
+          <p class="l2d-overlay-desc">
+            本遊戲嚴格採用官方 Live2D Cubism Web SDK，絕不使用靜態 PNG 冒充動態角色。
+            您仍可立即體驗下方完整 10 項互動對話、GPT-SoVITS 日文語音、雙語字幕與即時嘴型同步參數：
+          </p>
+          <ul id="l2d-missing-list" class="l2d-missing-list">
+            <li>正在檢查 Live2D 素材狀態…</li>
+          </ul>
+          <div class="l2d-overlay-actions">
+            <button id="btn-overlay-recheck" type="button" class="btn-primary-gothic btn-sm">重新檢查 Live2D 素材</button>
+            <button id="btn-overlay-setup" type="button" class="btn-gothic btn-sm">開啟 Live2D 設定</button>
+          </div>
+          <div class="lipsync-monitor">
+            <div class="lipsync-monitor-label">
+              <span>即時 Web Audio LipSync 驅動狀態</span>
+              <span id="overlay-mouth-val">ParamMouthOpenY: 0.000 | RMS: 0.0000</span>
+            </div>
+            <div class="meter-track">
+              <div id="overlay-mouth-bar" class="meter-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Visual Novel Dialogue Box + 10 Interactive Options -->
+    <footer class="vn-dock">
+      <div id="dialogue-box" class="dialogue-box">
+        <div class="dialogue-header">
+          <div id="dialogue-speaker" class="speaker-plate">時崎狂三</div>
+          <span id="voice-status-pill" class="voice-pill state-idle">待命中</span>
+        </div>
+        <div class="subtitle-body">
+          <div id="subtitle-jp" class="subtitle-jp">ふふっ、お待ちしておりましたわ。</div>
+          <div id="subtitle-tc" class="subtitle-tc">呵呵，我一直在等您呢。</div>
+        </div>
+      </div>
+
+      <div id="options-grid" class="options-grid" aria-label="互動對話選項"></div>
+    </footer>
+  </section>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       SETTINGS & CHARACTER INFO MODAL
+       ====================================================================== -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="設定與角色資訊">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-tabs">
+          <button type="button" class="modal-tab-btn active" data-tab="settings">系統設定</button>
+          <button type="button" class="modal-tab-btn" data-tab="character">角色資訊與表情</button>
+        </div>
+        <button id="btn-modal-close" type="button" class="modal-close-btn" aria-label="關閉">×</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- TAB 1: SYSTEM SETTINGS (All 11 Required Settings) -->
+        <div id="tab-settings" class="modal-tab-pane active">
+          <div class="settings-section">
+            <h4>GPT-SoVITS 語音引擎設定</h4>
+            <div class="form-grid">
+              <div class="form-field full">
+                <label class="checkbox-label">
+                  <input id="set-offline-mode" type="checkbox" checked />
+                  <span>離線語音模式（直接播放已下載之 31 句本機 WAV，零延遲且免開 Colab）</span>
+                </label>
+              </div>
+              <div class="form-field full">
+                <label for="set-api-url">GPT-SoVITS API URL（關閉離線模式時使用）</label>
+                <input id="set-api-url" type="text" placeholder="https://xxxx.gradio.live" />
+              </div>
+            </div>
+            <div id="set-api-status" class="inline-status status-warn">尚未測試連線</div>
+            <div class="action-row">
+              <button id="btn-test-api" type="button" class="btn-gothic btn-sm">測試 API 連線</button>
+              <button id="btn-clear-cache" type="button" class="btn-gothic btn-sm">清除語音快取</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h4>音訊與雙語字幕</h4>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="set-volume">
+                  <span>語音音量</span>
+                  <span id="set-volume-val">90%</span>
+                </label>
+                <input id="set-volume" type="range" min="0" max="100" value="90" />
+              </div>
+              <div class="form-field">
+                <label for="set-font-size">
+                  <span>字幕字體大小</span>
+                  <span id="set-font-size-val">22px</span>
+                </label>
+                <input id="set-font-size" type="range" min="16" max="32" value="22" />
+              </div>
+            </div>
+            <div class="toggle-row">
+              <label class="toggle-item">
+                <input id="set-show-jp" type="checkbox" checked />
+                <span>顯示日文原文字幕</span>
+              </label>
+              <label class="toggle-item">
+                <input id="set-show-tc" type="checkbox" checked />
+                <span>顯示繁體中文字幕</span>
+              </label>
+              <label class="toggle-item">
+                <input id="set-auto-play" type="checkbox" checked />
+                <span>對話時自動播放語音</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h4>角色呈現模式（Flow 視訊 / Live2D）</h4>
+            <div class="form-grid">
+              <div class="form-field full">
+                <label for="set-render-mode">呈現模式</label>
+                <select id="set-render-mode">
+                  <option value="nano-live2d">NanoLive2D 即時動態狂三（WebGL2 40 層＋對嘴＋眨眼＋眼神追蹤）</option>
+                  <option value="video">Flow 視訊聊天模式（assets/video/*.mp4＋31 句離線語音）</option>
+                  <option value="live2d">官方 Cubism Live2D 模式（assets/live2d/kurumi/）</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="set-l2d-quality">Live2D 動畫品質</label>
+                <select id="set-l2d-quality">
+                  <option value="high">高畫質（High / 2x DPI）</option>
+                  <option value="medium">標準（Medium / 1.5x DPI）</option>
+                  <option value="low">省電（Low / 1x DPI）</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="set-lipsync-sens">
+                  <span>嘴型同步靈敏度</span>
+                  <span id="set-lipsync-sens-val">1.8</span>
+                </label>
+                <input id="set-lipsync-sens" type="range" min="0.5" max="3.5" step="0.1" value="1.8" />
+              </div>
+              <div class="form-field">
+                <label for="set-model-dir">Live2D 模型資料夾路徑</label>
+                <input id="set-model-dir" type="text" placeholder="assets/live2d/kurumi" />
+              </div>
+              <div class="form-field">
+                <label for="set-model-json">指定 .model3.json（留空自動偵測）</label>
+                <input id="set-model-json" type="text" placeholder="assets/live2d/kurumi/kurumi.model3.json" />
+              </div>
+            </div>
+            <div id="modal-l2d-summary" class="inline-status status-warn">正在檢查 Live2D 素材…</div>
+            <div class="action-row">
+              <button id="btn-modal-recheck-l2d" type="button" class="btn-gothic btn-sm">重新檢查 Live2D 模型</button>
+              <button id="btn-save-settings" type="button" class="btn-primary-gothic btn-sm">儲存並套用設定</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CHARACTER STATUS & EXPRESSION TESTER -->
+        <div id="tab-character" class="modal-tab-pane">
+          <div class="settings-section">
+            <h4>時崎狂三 — 角色狀態（僅於此處顯示，保持主畫面簡潔）</h4>
+            <div class="char-status-grid">
+              <div class="stat-card">
+                <div class="stat-label">好感度（Affection）</div>
+                <div class="stat-value">
+                  <span id="char-affection-val">20 / 100</span>
+                  <span id="char-affection-tier" style="font-size:12px;color:#e5c07b;margin-left:6px;">初次相識</span>
+                </div>
+                <div class="affection-bar-wrap">
+                  <div id="char-affection-bar" class="affection-bar-fill"></div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">累計互動次數</div>
+                <div id="char-interaction-count" class="stat-value">0 次</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">當前情緒狀態</div>
+                <div style="margin-top:4px;">
+                  <span id="char-current-mood" class="mood-badge mood-normal">Normal・平靜優雅</span>
+                </div>
+              </div>
+            </div>
+            <div class="action-row">
+              <button id="btn-reset-emotion" type="button" class="btn-gothic btn-sm btn-danger">重置好感度與情緒紀錄</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h4>Live2D 8 種表情即時驗證</h4>
+            <p style="margin:0 0 10px;font-size:12.5px;color:#b89ea5;">
+              點擊下方按鈕可手動測試 Live2D 模型的表情切換（支援 .exp3.json 表情檔與 Cubism 原生臉部參數回退）。
+            </p>
+            <div id="modal-expression-buttons" class="exp-test-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/core/GameManager.js"></script>
+</body>
+</html>
