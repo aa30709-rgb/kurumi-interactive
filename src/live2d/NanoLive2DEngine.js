@@ -136,7 +136,9 @@ export class NanoLive2DEngine {
   }
 
   async load(manifestUrl = './assets/live2d/kurumi_layers/manifest.json') {
-    const res = await fetch(manifestUrl, { cache: 'no-store' });
+    const bust = `v=${Date.now()}`;
+    const sep = manifestUrl.includes('?') ? '&' : '?';
+    const res = await fetch(`${manifestUrl}${sep}${bust}`, { cache: 'no-store' });
     if (!res.ok) {
       return { ok: false, reason: 'MANIFEST_NOT_FOUND', message: `找不到 NanoLive2D 圖層清單 (${manifestUrl})` };
     }
@@ -152,7 +154,7 @@ export class NanoLive2DEngine {
     // Load all 40 transparent RGBA textures in parallel
     const entries = await Promise.all(
       this.manifest.layers.map(async (meta) => {
-        const img = await this._loadImage('./' + meta.file.replace(/^\/+/, ''));
+        const img = await this._loadImage(`./${meta.file.replace(/^\/+/, '')}?${bust}`);
         const tex = this._createTexture(img);
         return { meta, tex };
       })
@@ -240,8 +242,8 @@ export class NanoLive2DEngine {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.idxBuf);
     gl.bindVertexArray(null);
 
-    // Prebuild 4x4 grid UV & index buffer (5x5 = 25 vertices, 16 quads = 32 triangles)
-    const N = 4;
+    // Prebuild 8x8 grid UV & index buffer (9x9 = 81 vertices, 64 quads = 128 smooth triangles)
+    const N = 8;
     const uvs = [];
     const indices = [];
     for (let j = 0; j <= N; j++) {
@@ -477,9 +479,10 @@ export class NanoLive2DEngine {
     const bodyBreathY = breath * 5.5;
     const bodyScaleY = 1.0 + breath * 0.006;
 
-    const headRotZ = Math.sin(t * 0.85) * 0.022 + this.curExpr.headTilt + this.gazeX * 0.024;
-    const headShiftX = Math.sin(t * 0.9) * 8.0 + this.gazeX * 14.0;
-    const headShiftY = breath * 6.5 + this.curExpr.headPitch * 22.0 + this.gazeY * 10.0;
+    const headRotZ = Math.sin(t * 0.85) * 0.022 + this.curExpr.headTilt + this.gazeX * 0.022;
+    // Anchor head displacement tightly to body sway/breath so chin NEVER detaches from neck/choker!
+    const headShiftX = bodySwayX * 0.85 + Math.sin(t * 0.9) * 3.5 + this.gazeX * 7.5;
+    const headShiftY = bodyBreathY + clamp(this.curExpr.headPitch * 10.0 + this.gazeY * 6.0, -7.0, 10.0);
     const cosH = Math.cos(headRotZ);
     const sinH = Math.sin(headRotZ);
     const [npx, npy] = anc.neckPivot;
@@ -509,13 +512,15 @@ export class NanoLive2DEngine {
       return toScreen(hx, hy);
     };
 
-    // Twin-tails / back hair: anchored at twinTailPivot with smooth curved wave sway!
-    const backHairTf = (px, py, u, v) => {
+    // Twin-tails / back hair: single unbroken mesh anchored at twinTailPivot (global Y phase, ZERO tearing!)
+    // Keep top region behind red ribbons locked (py <= pivot[1] + 150) so zero ribbon edge detaches!
+    const backHairTf = (px, py) => {
       const isLeft = px > mw * 0.5;
       const pivot = isLeft ? anc.twinTailLPivot : anc.twinTailRPivot;
-      const bend = Math.pow(clamp((py - pivot[1]) / (mh * 0.52), 0, 1.4), 1.65);
-      const waveX = (Math.sin(t * 1.45 + (isLeft ? 0.8 : 0.0) - v * 1.8) * 14.0 + this.hairSwayX * 26.0) * bend;
-      const waveY = (Math.cos(t * 1.2 + v) * 4.0 + this.hairSwayY * 10.0) * bend;
+      const relY = clamp((py - (pivot[1] + 140)) / (mh * 0.48), 0, 1.5);
+      const bend = Math.pow(relY, 1.75);
+      const waveX = (Math.sin(t * 1.45 + (isLeft ? 0.8 : 0.0) - relY * 1.6) * 12.0 + this.hairSwayX * 22.0) * bend;
+      const waveY = (Math.cos(t * 1.2 + relY) * 3.5 + this.hairSwayY * 8.0) * bend;
       const [hx, hy] = headRaw(px, py, waveX, waveY);
       return toScreen(hx, hy);
     };
@@ -588,8 +593,7 @@ export class NanoLive2DEngine {
       return toScreen(hx, hy);
     };
 
-    // --- 1. BACK HAIR (behind shoulders & dress) ---
-    this._drawLayer('Hair_Tips', backHairTf, 1.0);
+    // --- 1. BACK HAIR (single unbroken full-length twin-tail mesh behind shoulders & dress, ZERO tearing!) ---
     this._drawLayer('Back_Hair', backHairTf, 1.0);
 
     // --- 2. BODY (underneath costume) ---
@@ -614,12 +618,10 @@ export class NanoLive2DEngine {
       this._drawLayer('Cheek', headTf, this.curExpr.cheek);
     }
 
-    // --- 5. MOUTH (Web Audio Lip-Sync) ---
+    // --- 5. MOUTH (Web Audio Lip-Sync: clean anime Mouth_Inside + Teeth directly over Face_Base, zero dotted cover rings!) ---
     if (openAlpha > 0.01) {
       this._drawLayer('Mouth_Inside', mouthOpenTf, openAlpha);
       this._drawLayer('Teeth', mouthOpenTf, openAlpha);
-      this._drawLayer('Mouth_Lower', mouthLowerTf, openAlpha);
-      this._drawLayer('Mouth_Upper', mouthUpperTf, openAlpha);
     }
     if (closedAlpha > 0.01) {
       this._drawLayer('Mouth_Closed', headTf, closedAlpha);
